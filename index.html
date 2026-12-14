@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17082f">
+<title>HUGOBASAR | Minecraft Shop</title>
+
+<style>
+:root {
+--bg:#090515;
+--panel:#180d30;
+--purple:#8b22ff;
+--bright:#c36bff;
+--white:#f7f1ff;
+--muted:#c4b5d8;
+--line:rgba(190,105,255,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -10%,#35105f 0%,var(--bg) 48%);
+color:var(--white);
+font-family:Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
+header{
+position:sticky;top:0;z-index:10;
+background:rgba(9,5,21,.92);
+border-bottom:1px solid var(--line);
+}
+.nav{
+height:72px;display:flex;
+align-items:center;justify-content:space-between;
+}
+.brand{font-weight:1000;font-size:24px}
+.brand span{color:var(--bright)}
+.links{display:flex;gap:22px;align-items:center}
+.btn{
+border:0;border-radius:12px;padding:13px 18px;
+font-weight:900;cursor:pointer;display:inline-flex;
+align-items:center;justify-content:center;
+}
+.primary{
+background:linear-gradient(100deg,#7824ed,#c02dff);
+color:white;
+}
+.ghost{background:#ffffff0d;border:1px solid var(--line);color:white}
+.count{
+background:white;color:#5d13a8;border-radius:99px;
+padding:3px 7px;font-size:12px;
+}
+.hero{
+padding:85px 0;display:grid;
+grid-template-columns:1fr 1fr;gap:30px;
+align-items:center;
+}
+.eyebrow{
+border:1px solid var(--line);padding:9px 14px;
+border-radius:30px;color:#e5c4ff;
+font-size:12px;font-weight:bold;
+}
+h1{font-size:clamp(43px,6vw,72px);line-height:1;margin:25px 0}
+h1 span{display:block;color:var(--bright)}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-art{
+height:300px;border:1px solid var(--line);
+border-radius:25px;
+background:linear-gradient(145deg,#45118a,#160a2c);
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 0 60px #8b22ff44;
+}
+.hero-art strong{
+font-size:clamp(35px,5vw,60px);
+letter-spacing:3px;text-shadow:0 0 25px #c36bff;
+}
+section{padding:60px 0}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:36px;margin-bottom:10px}
+.section-head p{color:var(--muted)}
+.grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.card{
+background:linear-gradient(145deg,#241440,#130b25);
+border:1px solid var(--line);
+border-radius:18px;padding:23px;
+transition:.2s;
+}
+.card:hover{transform:translateY(-5px)}
+.icon{
+width:48px;height:48px;border-radius:14px;
+background:#922aff24;display:grid;
+place-items:center;font-size:25px;margin-bottom:16px;
+}
+.card h3{margin:0 0 10px}
+.card p{color:var(--muted);line-height:1.5;min-height:44px}
+.card-bottom{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;margin-top:22px;
+}
+.price{font-size:13px;color:#e8caff;font-weight:bold}
+.small{padding:10px 13px;font-size:13px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{
+padding:22px;border-radius:16px;
+background:#ffffff08;border:1px solid var(--line);
+}
+.step strong{color:var(--bright)}
+.step p{color:var(--muted);line-height:1.5}
+.banner{
+background:linear-gradient(110deg,#45118a,#21103f,#5d1691);
+border:1px solid #d48aff55;border-radius:22px;
+padding:32px;display:flex;
+justify-content:space-between;align-items:center;gap:20px;
+}
+.banner p{color:#e0cbed}
+footer{
+border-top:1px solid var(--line);
+padding:26px 0;color:var(--muted);font-size:13px;
+}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.notice{font-size:12px;color:#a997bd;line-height:1.5;margin-top:14px}
+.shade{
+position:fixed;inset:0;background:#0009;
+z-index:20;opacity:0;pointer-events:none;
+}
+.shade.open{opacity:1;pointer-events:auto}
+.drawer{
+position:fixed;z-index:21;right:0;top:0;
+height:100dvh;width:min(430px,100%);
+background:#150b29;border-left:1px solid var(--line);
+padding:24px;transform:translateX(105%);
+transition:.25s;display:flex;flex-direction:column;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.close{background:none;border:0;color:white;font-size:28px;cursor:pointer}
+#cartItems{flex:1;overflow:auto;margin:22px 0}
+.cart-item{
+display:flex;justify-content:space-between;
+gap:12px;padding:14px 0;border-bottom:1px solid var(--line);
+}
+.cart-item small{display:block;color:var(--muted);margin-top:5px}
+.remove{background:none;border:0;color:#d9a5ff;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:35px 0}
+.checkout-note{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr}
+.grid{grid-template-columns:repeat(2,1fr)}
+.links{gap:10px}
+.links a:not(.btn){display:none}
+}
+@media(max-width:540px){
+.grid,.how{grid-template-columns:1fr}
+.banner{align-items:flex-start;flex-direction:column}
+.nav{height:64px}
+.brand{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#">HUGO<span>BASAR</span></a>
+<nav class="links">
+<a href="#angebote">Angebote</a>
+<a href="#ablauf">So geht's</a>
+<a class="btn primary" href="#" id="openCart">
+🛒 Warenkorb <span class="count" id="cartCount">0</span>
+</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="wrap hero">
+<div>
+<span class="eyebrow">💜 DEIN MINECRAFT-MARKTPLATZ</span>
+<h1>HANDLE SMART.<span>HUGOBASAR.</span></h1>
+<p>Entdecke Minecraft-Services und individuelle Aufträge. Wähle dein Angebot aus, lege es in den Warenkorb und sende deine Anfrage direkt über Discord.</p>
+<div class="hero-actions">
+<a class="btn primary" href="#angebote">Angebote ansehen →</a>
+<a class="btn ghost" href="https://discord.gg/gkcWs2tSB9" target="_blank">Discord öffnen</a>
+</div>
+</div>
+
+<div class="hero-art">
+<strong>HUGOBASAR</strong>
+</div>
+</div>
+
+<section id="angebote">
+<div class="wrap">
+<div class="section-head">
+<h2>Unsere Angebote</h2>
+<p>Wähle deinen gewünschten Service aus.</p>
+</div>
+<div class="grid" id="products"></div>
+<p class="notice">Preise und Verfügbarkeit werden vor der Bestellung im Discord bestätigt. Es wird hier keine Zahlung abgewickelt.</p>
+</div>
+</section>
+
+<section id="ablauf">
+<div class="wrap">
+<div class="section-head">
+<h2>So funktioniert's</h2>
+<p>In drei einfachen Schritten zu deinem Auftrag.</p>
+</div>
+<div class="how">
+<div class="step">
+<strong>01 / AUSWÄHLEN</strong>
+<h3>Service finden</h3>
+<p>Suche dir die passende Kategorie aus und lege sie in deinen Warenkorb.</p>
+</div>
+<div class="step">
+<strong>02 / ANFRAGE</strong>
+<h3>Auftrag senden</h3>
+<p>Erstelle deine Anfrage und kopiere deine Bestellübersicht.</p>
+</div>
+<div class="step">
+<strong>03 / ABSCHLIESSEN</strong>
+<h3>Details klären</h3>
+<p>Besprecht Preis, Lieferzeit und alle Details im Discord-Ticket.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="banner">
+<div>
+<h2>Fragen zu einem Auftrag?</h2>
+<p>Schreib uns auf Discord – wir helfen dir weiter.</p>
+</div>
+<a class="btn primary" href="https://discord.gg/gkcWs2tSB9" target="_blank">Zum HUGOBASAR Discord ↗</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap foot">
+<span>© <span id="year"></span> HUGOBASAR</span>
+<span><a href="https://discord.gg/gkcWs2tSB9">Discord</a> · <a href="#angebote">Angebote</a></span>
+</div>
+<div class="wrap notice">
+Minecraft ist eine Marke von Mojang Studios. HUGOBASAR ist kein offizieller Minecraft-Partner.
+</div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-head">
+<h2>🛒 Warenkorb</h2>
+<button class="close" id="closeCart">×</button>
+</div>
+<div id="cartItems"></div>
+<button class="btn primary" id="checkout">Anfrage über Discord senden</button>
+<p class="checkout-note">Deine Artikelliste wird kopiert. Füge sie anschließend in einem Discord-Ticket ein.</p>
+</aside>
+
+<script>
+const DISCORD = "https://discord.gg/gkcWs2tSB9";
+
+const products = [
+{id:"spawner",icon:"🦴",name:"Spawner",desc:"Creeper- oder Skeleton-Spawner bestellen bzw. verkaufen.",price:"Preis auf Anfrage"},
+{id:"mods",icon:"⚒️",name:"Mods",desc:"Minecraft-Mods heraussuchen oder einrichten.",price:"Preis auf Anfrage"},
+{id:"schematics",icon:"📐",name:"Schematics",desc:"Individuelle Schematics erstellen lassen.",price:"Preis auf Anfrage"},
+{id:"edits",icon:"🖥️",name:"Edits",desc:"Video-Edits für deine Clips und Projekte.",price:"Preis auf Anfrage"},
+{id:"maparts",icon:"🗺️",name:"Maparts",desc:"Individuelle Minecraft-Maparts erstellen lassen.",price:"Preis auf Anfrage"}
+];
+
+const cart = [];
+const productRoot = document.getElementById("products");
+const count = document.getElementById("cartCount");
+const cartItems = document.getElementById("cartItems");
+const drawer = document.getElementById("drawer");
+const shade = document.getElementById("shade");
+
+products.forEach(p => {
+const card = document.createElement("article");
+card.className = "card";
+card.innerHTML = `
+<div class="icon">${p.icon}</div>
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="card-bottom">
+<span class="price">${p.price}</span>
+<button class="btn primary small" data-add="${p.id}">＋ Hinzufügen</button>
+</div>`;
+productRoot.appendChild(card);
+});
+
+function renderCart(){
+count.textContent = cart.length;
+
+if(!cart.length){
+cartItems.innerHTML = '<div class="empty">Dein Warenkorb ist noch leer.</div>';
+return;
+}
+
+cartItems.innerHTML = cart.map((p,i)=>`
+<div class="cart-item">
+<div><b>${p.icon} ${p.name}</b><small>${p.price}</small></div>
+<button class="remove" data-remove="${i}">Entfernen</button>
+</div>`).join("");
+}
+
+productRoot.addEventListener("click",e=>{
+const id = e.target.dataset.add;
+if(!id)return;
+const p = products.find(x=>x.id===id);
+cart.push(p);
+renderCart();
+e.target.textContent = "✓ Hinzugefügt";
+setTimeout(()=>e.target.textContent="＋ Hinzufügen",900);
+});
+
+cartItems.addEventListener("click",e=>{
+const i = e.target.dataset.remove;
+if(i===undefined)return;
+cart.splice(Number(i),1);
+renderCart();
+});
+
+function openCart(){
+drawer.classList.add("open");
+shade.classList.add("open");
+}
+
+function closeCart(){
+drawer.classList.remove("open");
+shade.classList.remove("open");
+}
+
+document.getElementById("openCart").addEventListener("click",e=>{
+e.preventDefault();
+openCart();
+});
+
+document.getElementById("closeCart").addEventListener("click",closeCart);
+shade.addEventListener("click",closeCart);
+
+document.getElementById("checkout").addEventListener("click",async()=>{
+if(!cart.length){
+alert("Bitte füge zuerst einen Service hinzu.");
+return;
+}
+
+const lines = cart.map((p,i)=>`${i+1}. ${p.name} – ${p.price}`).join("\n");
+const message = `Hallo HUGOBASAR-Team! Ich möchte gerne Folgendes anfragen:\n\n${lines}\n\nMein Minecraft-/Discord-Name:\nWeitere Details:`;
+
+try{
+await navigator.clipboard.writeText(message);
+alert("Bestelltext wurde kopiert! Füge ihn in Discord in einem Ticket ein.");
+}catch(e){
+alert("Bitte schreibe dem Team deine gewünschten Services.");
+}
+
+window.open(DISCORD,"_blank","noopener");
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderCart();
+</script>
+</body>
+</html>
